@@ -5,7 +5,7 @@ window.PODEROSAS_DATA.produtos = [
     id: 'camiseta-oficial',
     nome: 'Camiseta Oficial Poderosas',
     categoria: 'camiseta',
-    preco: 79.00,
+    preco: 60.00,
     descricao: 'Dry-fit leve para praia e rua. Confirmar cores e corte (baby look / unissex).',
     tamanhos: ['PP', 'P', 'M', 'G', 'GG', 'XG', 'EXG'],
     imagem: 'assets/img/produto-camiseta.webp',
