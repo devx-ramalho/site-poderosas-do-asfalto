@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poderosas do Asfalto — Corrida Feminina em São Vicente</title>
+  <meta name="description" content="Comunidade de mulheres unidas pela corrida em São Vicente - SP. Confira eventos, álbum, treinos, camisetas e kits oficiais das Poderosas do Asfalto.">
+
+  <!-- Open Graph (prévia ao compartilhar link no WhatsApp / Instagram) -->
+  <meta property="og:title" content="Poderosas do Asfalto — São Vicente">
+  <meta property="og:description" content="Superação, amizade e corrida na praia e na rua. Garanta sua camiseta ou kit oficial.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo-poderosas.png">
+  <link rel="icon" type="image/png" href="assets/img/logo-poderosas.png">
+
+  <!-- Google Fonts: display condensada + texto legível -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (grid, offcanvas e modais) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos próprios (variáveis primeiro) -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER FIXO ==================== -->
+  <header id="mainHeader" class="site-header sticky-top">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+      <a href="#inicio" class="brand d-flex align-items-center gap-2 text-decoration-none">
+        <span class="brand-logo-wrap">
+          <img
+            src="assets/img/logo-poderosas.png"
+            alt="Logo Poderosas do Asfalto"
+            class="brand-logo"
+            onerror="this.parentElement.classList.add('is-missing')"
+          >
+        </span>
+        <span class="brand-name">PODEROSAS DO ASFALTO<span class="brand-dot">.</span></span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="d-none d-lg-flex align-items-center gap-4" aria-label="Navegação principal">
+        <a href="#historia" class="nav-link-custom">História</a>
+        <a href="#eventos" class="nav-link-custom">Eventos</a>
+        <a href="#loja" class="nav-link-custom">Kits & Camisetas</a>
+        <a href="#album" class="nav-link-custom">Álbum</a>
+        <a href="#como-comprar" class="nav-link-custom">Como comprar</a>
+      </nav>
+
+      <!-- Ações: Sacola + Menu Mobile -->
+      <div class="d-flex align-items-center gap-2">
+        <button
+          type="button"
+          class="icon-btn position-relative"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#cartDrawer"
+          aria-controls="cartDrawer"
+          aria-label="Abrir sacola de pedidos"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span id="cartBadge" class="cart-badge d-none">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu"
+          aria-controls="mobileMenu"
+          aria-label="Abrir menu"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="9" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO + PARALLAX ==================== -->
+    <section id="inicio" class="hero-section">
+      <!-- Camada de imagem com parallax suave via GPU -->
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/img/hero-grupo.webp"
+          alt=""
+          class="hero-img"
+          data-parallax="0.22"
+          data-parallax-mode="hero"
+          fetchpriority="high"
+          onerror="this.parentElement.classList.add('is-missing')"
+        >
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-anim hero-anim-1">
+          <span class="eyebrow-dot"></span> São Vicente · SP
+        </p>
+
+        <h1 class="hero-title hero-anim hero-anim-2">
+          Poderosas<br>
+          <span class="text-pink">do Asfalto</span>
+        </h1>
+
+        <p class="hero-subtitle hero-anim hero-anim-3">
+          Mulheres unidas pela corrida na praia e na rua. Superação, amizade e atitude em cada km.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 hero-anim hero-anim-4">
+          <a href="#loja" class="btn-pink">Ver kits e camisetas</a>
+          <a href="#eventos" class="btn-outline-white">Próximos eventos</a>
+        </div>
+      </div>
+
+      <!-- Recorte diagonal inferior -->
+      <div class="hero-cut" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==================== FAIXA MARQUEE ==================== -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>7K+ SEGUIDORAS</span><span class="ticker-sep">★</span>
+        <span>SUPERAÇÃO</span><span class="ticker-sep">★</span>
+        <span>AMIZADE</span><span class="ticker-sep">★</span>
+        <span>PRAIA &amp; ASFALTO</span><span class="ticker-sep">★</span>
+        <span>SÃO VICENTE</span><span class="ticker-sep">★</span>
+        <span>7K+ SEGUIDORAS</span><span class="ticker-sep">★</span>
+        <span>SUPERAÇÃO</span><span class="ticker-sep">★</span>
+        <span>AMIZADE</span><span class="ticker-sep">★</span>
+        <span>PRAIA &amp; ASFALTO</span><span class="ticker-sep">★</span>
+        <span>SÃO VICENTE</span><span class="ticker-sep">★</span>
+      </div>
+    </div>
+
+    <!-- ==================== NOSSA HISTÓRIA ==================== -->
+    <section id="historia" class="section-plum position-relative">
+      <div class="container">
+        <div class="row gx-4 gy-5 align-items-center">
+          <div class="col-lg-5" data-reveal>
+            <p class="section-tag">Quem somos</p>
+            <h2 class="section-title">Nossa <span class="text-pink">história</span></h2>
+            <p class="body-copy">
+              Nascido em São Vicente, o Poderosas do Asfalto reúne mulheres de todos os ritmos — da caminhada inicial aos desafios na orla e no asfalto.
+            </p>
+            <p class="body-copy text-muted-light mb-0">
+              Mais do que treino, virou comunidade: gente que puxa o passo, comemora cada medalha e transforma domingo de sol ou noite de rua em encontro marcado.
+            </p>
+
+            <!-- Faixa editorial de números  -->
+            <div class="editorial-stats mt-4">
+              <div class="editorial-stat">
+                <strong>7K+</strong>
+                <span>seguidoras</span>
+              </div>
+              <div class="editorial-stat">
+                <strong>2ª</strong>
+                <span>edição oficial</span>
+              </div>
+              <div class="editorial-stat">
+                <strong>SV</strong>
+                <span>litoral SP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colagem assimétrica com micro-parallax -->
+          <div class="col-lg-7">
+            <div class="story-collage">
+              <figure class="collage-item collage-a" data-parallax="-0.06" data-label="Foto: 1ª Edição">
+                <img
+                  src="assets/img/historia-01.webp"
+                  alt="Integrantes das Poderosas do Asfalto com medalhas"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                >
+              </figure>
+              <figure class="collage-item collage-b" data-parallax="0.07" data-label="Foto: Fumaça rosa">
+                <img
+                  src="assets/img/historia-02.webp"
+                  alt="Corrida na praia com fumaça rosa em São Vicente"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                >
+              </figure>
+              <figure class="collage-item collage-c" data-parallax="-0.04" data-label="Foto: Grupo unido">
+                <img
+                  src="assets/img/historia-03.webp"
+                  alt="Grupo reunido celebrando após o treino"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-missing')"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENTOS (DESTAQUE ROSA) ==================== -->
+    <section id="eventos" class="section-pink-block">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row md-align-end justify-content-between gap-2 mb-4" data-reveal>
+          <div>
+            <p class="section-tag tag-dark">Agenda oficial</p>
+            <h2 class="section-title text-dark-ink mb-0">Próximos eventos</h2>
+          </div>
+          <p class="event-lead mb-0">Treinos, edições especiais e ações sociais.</p>
+        </div>
+
+        <!-- Renderizado dinamicamente via data/eventos.js -->
+        <div id="eventosContainer" class="row g-3"></div>
+
+        <!-- Ponto de encontro  -->
+        <div id="meetingPointStrip" class="meeting-strip mt-4" data-reveal>
+          <div>
+            <span class="meeting-label">Ponto de encontro</span>
+            <p id="meetingAddressText" class="meeting-address mb-0">
+              Av. Padre Manoel da Nóbrega, 1 — São Vicente/SP
+            </p>
+          </div>
+          <a id="meetingMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-dark-ink">
+            Abrir no mapa
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOJA: KITS & CAMISETAS ==================== -->
+    <section id="loja" class="section-dark">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4" data-reveal>
+          <div>
+            <p class="section-tag">Loja oficial</p>
+            <h2 class="section-title mb-0">Kits &amp; <span class="text-pink">camisetas</span></h2>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div id="productFilters" class="filter-tabs" role="tablist" aria-label="Filtrar produtos">
+              <button type="button" class="filter-btn is-active" data-filter="todos">Todos</button>
+              <button type="button" class="filter-btn" data-filter="camiseta">Camisetas</button>
+              <button type="button" class="filter-btn" data-filter="kit">Kits</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Renderizado dinamicamente via data/produtos.js -->
+        <div id="productsGrid" class="row g-3 g-md-4"></div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 pt-3 border-top-subtle">
+          <p class="small text-muted-light mb-0">
+            Estoque e cores confirmados diretamente com a coordenação no fechamento.
+          </p>
+          <button
+            type="button"
+            class="link-underline-pink"
+            data-bs-toggle="modal"
+            data-bs-target="#sizeGuideModal"
+          >
+            Tabela de medidas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÁLBUM ==================== -->
+    <section id="album" class="section-charcoal">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" data-reveal>
+          <div>
+            <p class="section-tag">Registro real</p>
+            <h2 class="section-title mb-0">Nosso álbum</h2>
+          </div>
+          <a id="btnInstagramAlbum" href="#" target="_blank" rel="noopener noreferrer" class="link-underline-white">
+            Ver mais no Instagram →
+          </a>
+        </div>
+
+        <!-- Grade editorial assimétrica -->
+        <div id="albumGrid" class="album-mosaic"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PARCEIROS ==================== -->
+    <section id="parceiros" class="section-sponsors" aria-label="Parceiros e apoiadores">
+      <div class="container">
+        <div class="sponsor-band">
+          <p class="sponsor-eyebrow">Apoio &amp; parceiros</p>
+          <div id="parceirosStrip" class="sponsor-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMO COMPRAR ==================== -->
+    <section id="como-comprar" class="section-dark">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4" data-reveal>
+            <p class="section-tag">Sem complicação</p>
+            <h2 class="section-title">Como <span class="text-pink">funciona</span> o pedido</h2>
+            <p class="body-copy text-muted-light mb-0">
+              Você separa tudo aqui e conclui direto com a responsável do grupo pelo WhatsApp.
+            </p>
+          </div>
+
+          <div class="col-lg-8">
+            <ol class="process-list">
+              <li class="process-row" data-reveal>
+                <span class="process-num">01</span>
+                <div class="process-body">
+                  <h3>Monte sua sacola</h3>
+                  <p>Escolha a camiseta ou kit, selecione o tamanho e clique em adicionar.</p>
+                </div>
+              </li>
+              <li class="process-row" data-reveal>
+                <span class="process-num">02</span>
+                <div class="process-body">
+                  <h3>Envie no WhatsApp</h3>
+                  <p>Será gerada a mensagem pronta com itens, tamanhos e valor total para confirmar disponibilidade.</p>
+                </div>
+              </li>
+              <li class="process-row" data-reveal>
+                <span class="process-num">03</span>
+                <div class="process-body">
+                  <h3>Pague e retire</h3>
+                  <p>Pagamento via Pix direto com a coordenação e retirada nos treinos ou eventos (ou entrega a combinar).</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
+              <a id="btnWhatsappComoComprar" href="#" target="_blank" rel="noopener noreferrer" class="btn-pink">
+                Falar com a coordenação
+              </a>
+              <span class="small text-muted-light">Dúvida sobre tamanho ou lote? Chama antes de fechar.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container position-relative">
+      <div class="row g-4 align-items-center pb-4 border-bottom-subtle">
+        <div class="col-md-5 d-flex align-items-center gap-3">
+          <span class="brand-logo-wrap brand-logo-lg">
+            <img
+              src="assets/img/logo-poderosas.png"
+              alt="Logo Poderosas do Asfalto"
+              class="brand-logo"
+              onerror="this.parentElement.classList.add('is-missing')"
+            >
+          </span>
+          <div>
+            <p class="footer-brand mb-0">Poderosas do Asfalto</p>
+            <p id="footerIgHandle" class="small text-muted-light mb-0">@poderosas_doasfalto · São Vicente/SP</p>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="d-flex flex-wrap justify-content-md-end gap-3 gap-md-4 footer-links">
+            <a href="#historia">História</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#loja">Kits</a>
+            <a href="#album">Álbum</a>
+            <a id="btnWhatsappFooter" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 small text-muted-light">
+        <span>© <span id="footerYear">2026</span> Poderosas do Asfalto.</span>
+        <span>Mulheres unidas pela corrida.</span>
+      </div>
+
+      <p class="footer-watermark" aria-hidden="true">PODEROSAS</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MENU MOBILE (OFFCANVAS) ==================== -->
+    <!-- ==================== MENU MOBILE (OFFCANVAS) ==================== -->
+  <div class="offcanvas offcanvas-end drawer-dark" tabindex="-1" id="mobileMenu" data-bs-theme="dark" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header border-bottom-subtle">
+      <h5 class="offcanvas-title font-display" id="mobileMenuLabel">PODEROSAS DO ASFALTO</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <nav class="d-flex flex-column gap-3 mobile-nav">
+        <a href="#inicio">Início</a>
+        <a href="#historia">Nossa história</a>
+        <a href="#eventos">Próximos eventos</a>
+        <a href="#loja">Kits &amp; camisetas</a>
+        <a href="#album">Álbum</a>
+        <a href="#como-comprar">Como comprar</a>
+      </nav>
+      <div class="pt-4 border-top-subtle">
+        <button type="button" id="btnOpenCartFromMenu" class="btn-pink w-100">
+          Abrir sacola
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== SACOLA / CARRINHO (OFFCANVAS) ==================== -->
+  <div class="offcanvas offcanvas-end drawer-dark" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+    <div class="offcanvas-header border-bottom-subtle">
+      <h5 class="offcanvas-title font-display" id="cartDrawerLabel">SUA SACOLA</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+      <div class="cart-footer pt-3 mt-3 border-top-subtle">
+        <div class="d-flex justify-content-between align-items-baseline mb-3">
+          <span class="small text-uppercase text-muted-light fw-bold">Total estimado</span>
+          <strong id="cartSubtotal" class="cart-total-value">R$ 0,00</strong>
+        </div>
+
+        <div class="mb-2">
+          <label for="buyerName" class="form-label small text-muted-light mb-1">Seu nome</label>
+          <input type="text" id="buyerName" class="form-control input-dark" placeholder="Ex.: Ana Paula">
+        </div>
+        <div class="mb-3">
+          <label for="buyerNotes" class="form-label small text-muted-light mb-1">Observação (opcional)</label>
+          <input type="text" id="buyerNotes" class="form-control input-dark" placeholder="Ex.: retirar no próximo treino / dúvida de cor">
+        </div>
+
+        <button type="button" id="btnFinishOrder" class="btn-pink w-100 mb-2">
+          Finalizar pedido no WhatsApp
+        </button>
+        <button type="button" id="btnClearCart" class="btn-ghost w-100">
+          Limpar sacola
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GUIA DE MEDIDAS ==================== -->
+    <!-- ==================== MODAL: GUIA DE MEDIDAS ==================== -->
+  <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-labelledby="sizeGuideLabel" aria-hidden="true" data-bs-theme="dark">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-dark">
+        <div class="modal-header border-bottom-subtle">
+          <h5 class="modal-title font-display" id="sizeGuideLabel">TABELA DE MEDIDAS</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted-light mb-3">
+            Medidas frontais em centímetros (largura × altura).
+          </p>
+
+          <!-- Abas de modelagem -->
+          <ul class="nav nav-tabs size-tabs border-bottom-subtle mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-babylook" data-bs-toggle="tab" data-bs-target="#pane-babylook" type="button" role="tab" aria-controls="pane-babylook" aria-selected="true">
+                Babylook
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-masculina" data-bs-toggle="tab" data-bs-target="#pane-masculina" type="button" role="tab" aria-controls="pane-masculina" aria-selected="false">
+                Masculina
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-infantil" data-bs-toggle="tab" data-bs-target="#pane-infantil" type="button" role="tab" aria-controls="pane-infantil" aria-selected="false">
+                Infantil
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Babylook -->
+            <div class="tab-pane fade show active" id="pane-babylook" role="tabpanel" aria-labelledby="tab-babylook">
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle mb-0 size-table">
+                  <thead>
+                    <tr>
+                      <th>Tamanho</th>
+                      <th>Largura</th>
+                      <th>Altura</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>PP</strong></td><td>44 cm</td><td>59 cm</td></tr>
+                    <tr><td><strong>P</strong></td><td>46 cm</td><td>61 cm</td></tr>
+                    <tr><td><strong>M</strong></td><td>48 cm</td><td>63 cm</td></tr>
+                    <tr><td><strong>G</strong></td><td>51 cm</td><td>65 cm</td></tr>
+                    <tr><td><strong>GG</strong></td><td>52 cm</td><td>67 cm</td></tr>
+                    <tr><td><strong>XG</strong></td><td>53 cm</td><td>68 cm</td></tr>
+                    <tr><td><strong>EXG</strong></td><td>54 cm</td><td>69 cm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Masculina Adulto -->
+            <div class="tab-pane fade" id="pane-masculina" role="tabpanel" aria-labelledby="tab-masculina">
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle mb-0 size-table">
+                  <thead>
+                    <tr>
+                      <th>Tamanho</th>
+                      <th>Largura</th>
+                      <th>Altura</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>PP</strong></td><td>51 cm</td><td>70 cm</td></tr>
+                    <tr><td><strong>P</strong></td><td>52 cm</td><td>71 cm</td></tr>
+                    <tr><td><strong>M</strong></td><td>53 cm</td><td>73 cm</td></tr>
+                    <tr><td><strong>G</strong></td><td>55 cm</td><td>74 cm</td></tr>
+                    <tr><td><strong>GG</strong></td><td>57 cm</td><td>76 cm</td></tr>
+                    <tr><td><strong>XG</strong></td><td>59 cm</td><td>79 cm</td></tr>
+                    <tr><td><strong>EXG</strong></td><td>60 cm</td><td>80 cm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Infantil -->
+            <div class="tab-pane fade" id="pane-infantil" role="tabpanel" aria-labelledby="tab-infantil">
+              <div class="table-responsive">
+                <table class="table table-dark table-borderless align-middle mb-0 size-table">
+                  <thead>
+                    <tr>
+                      <th>Tamanho</th>
+                      <th>Largura</th>
+                      <th>Altura</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>2</strong></td><td>29,5 cm</td><td>40 cm</td></tr>
+                    <tr><td><strong>4</strong></td><td>32,5 cm</td><td>45 cm</td></tr>
+                    <tr><td><strong>6</strong></td><td>35,5 cm</td><td>48 cm</td></tr>
+                    <tr><td><strong>8</strong></td><td>38,5 cm</td><td>51 cm</td></tr>
+                    <tr><td><strong>10</strong></td><td>41,5 cm</td><td>54 cm</td></tr>
+                    <tr><td><strong>12</strong></td><td>44,5 cm</td><td>57 cm</td></tr>
+                    <tr><td><strong>14</strong></td><td>47,5 cm</td><td>60 cm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p class="small text-muted-light mt-3 pt-2 border-top-subtle mb-0">
+            Obs.: pode haver variação de 1% a 5% após prensa térmica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== MODAL: LIGHTBOX DO ÁLBUM ==================== -->
+    <!-- ==================== MODAL: LIGHTBOX DO ÁLBUM ==================== -->
+  <div class="modal fade" id="albumLightbox" tabindex="-1" aria-hidden="true" data-bs-theme="dark">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-dark border-0">
+        <div class="modal-header border-0 pb-0 justify-content-end">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-2 text-center">
+          <img id="lightboxImg" src="" alt="" class="img-fluid lightbox-img">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Toast leve -->
+  <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Dados editáveis (altere aqui sem mexer no HTML) -->
+  <script src="assets/js/data/config.js"></script>
+  <script src="assets/js/data/eventos.js"></script>
+  <script src="assets/js/data/produtos.js"></script>
+  <script src="assets/js/data/parceiros.js"></script>
+
+  <!-- Lógica -->
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

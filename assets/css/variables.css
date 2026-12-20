@@ -1,0 +1,28 @@
+:root {
+  /* Paleta Poderosas do Asfalto (Preto + Vinho + Rosa Choque + Branco) */
+  --clr-black: #0c0a0e;
+  --clr-dark: #110e14;
+  --clr-charcoal: #17131c;
+  --clr-plum: #29071a;
+  --clr-plum-deep: #1a0511;
+
+  --clr-pink: #e6007e;
+  --clr-pink-bright: #ff1f93;
+  --clr-pink-soft: #ffd1ea;
+
+  --clr-white: #f7f5f6;
+  --clr-muted: #b8aeb4;
+  --clr-line: rgba(255, 255, 255, 0.14);
+  --clr-line-dark: rgba(12, 10, 14, 0.22);
+
+  /* Tipografia */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Forma editorial (cantos firmes, sem cara de template arredondado) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Parallax (atualizado via JS) */
+  --parallax-y: 0px;
+}
