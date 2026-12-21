@@ -51,11 +51,21 @@
     if (!container) return;
 
     container.innerHTML = eventos
-      .map(
-        (ev) => `
+      .map((ev) => {
+        const href = ev.ctaUrl || whatsappLink(`Olá! Quero saber sobre ${ev.titulo}`);
+        const targetAttr = ev.isInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+        const promoBadge = ev.seloPromo
+          ? `<span class="promo-pill">${escapeHTML(ev.seloPromo)}</span>`
+          : '';
+        const oldPrice = ev.valorAntigo
+          ? `<span class="price-old">${escapeHTML(ev.valorAntigo)}</span>`
+          : '';
+
+        return `
           <div class="col-12 col-md-6" data-reveal>
             <article class="event-card">
-              <div class="event-img-wrap" data-label="${escapeHTML(ev.labelFallback || ev.titulo)}">
+              <div class="event-img-wrap position-relative" data-label="${escapeHTML(ev.labelFallback || ev.titulo)}">
+                ${promoBadge}
                 <img src="${escapeHTML(ev.imagem)}" alt="${escapeHTML(ev.titulo)}" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
               </div>
               <div class="event-body">
@@ -63,16 +73,19 @@
                 <h3 class="event-title">${escapeHTML(ev.titulo)}</h3>
                 <p class="small text-muted-light mb-3">${escapeHTML(ev.descricao)}</p>
                 <div class="mt-auto d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top-subtle">
-                  <span class="event-price">${escapeHTML(ev.valorTexto)}</span>
-                  <a href="${escapeHTML(ev.ctaUrl || whatsappLink(`Olá! Quero saber sobre ${ev.titulo}`))}" target="_blank" rel="noopener noreferrer" class="btn-outline-white btn-sm">
+                  <div>
+                    ${oldPrice}
+                    <span class="event-price d-block">${escapeHTML(ev.valorTexto)}</span>
+                  </div>
+                  <a href="${escapeHTML(href)}" ${targetAttr} class="btn-outline-white btn-sm">
                     ${escapeHTML(ev.ctaTexto)}
                   </a>
                 </div>
               </div>
             </article>
           </div>
-        `
-      )
+        `;
+      })
       .join('');
   };
 
@@ -91,7 +104,7 @@
 
     grid.innerHTML = produtos
       .map((prod) => {
-        const defaultSize = prod.tamanhos?.[1] || prod.tamanhos?.[0] || 'Único';
+        const defaultSize = prod.tamanhos?.includes('M') ? 'M' : prod.tamanhos?.[0] || 'Único';
         const sizesHtml = (prod.tamanhos || ['Único'])
           .map(
             (tam) => `
@@ -104,16 +117,27 @@
           )
           .join('');
 
+        const promoBadge = prod.selo
+          ? `<span class="promo-pill">${escapeHTML(prod.selo)}</span>`
+          : '';
+        const oldPrice = prod.precoOriginal
+          ? `<span class="price-old d-block text-end">${formatBRL(prod.precoOriginal)}</span>`
+          : '';
+
         return `
           <div class="col-12 col-sm-6 col-lg-4">
-            <article class="product-card" data-product-id="${escapeHTML(prod.id)}" data-selected-size="${escapeHTML(defaultSize)}">
-              <div class="product-img-wrap" data-label="${escapeHTML(prod.labelFallback || prod.nome)}">
+            <article class="product-card ${prod.emPromocao ? 'product-card--promo' : ''}" data-product-id="${escapeHTML(prod.id)}" data-selected-size="${escapeHTML(defaultSize)}">
+              <div class="product-img-wrap position-relative" data-label="${escapeHTML(prod.labelFallback || prod.nome)}">
+                ${promoBadge}
                 <img src="${escapeHTML(prod.imagem)}" alt="${escapeHTML(prod.nome)}" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
               </div>
               <div class="product-body">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                   <h3 class="product-title mb-0">${escapeHTML(prod.nome)}</h3>
-                  <span class="product-price">${formatBRL(prod.preco)}</span>
+                  <div class="text-end">
+                    ${oldPrice}
+                    <span class="product-price">${formatBRL(prod.preco)}</span>
+                  </div>
                 </div>
                 <p class="small text-muted-light mb-3">${escapeHTML(prod.descricao)}</p>
                 <div class="mt-auto">
@@ -135,6 +159,7 @@
       })
       .join('');
   };
+
 
   /* ---------- Álbum + Lightbox ---------- */
   const renderAlbum = () => {

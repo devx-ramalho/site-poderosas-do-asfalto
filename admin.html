@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Poderosas do Asfalto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/variables.css">
+
+  <style>
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-black);
+      color: var(--clr-white);
+      min-height: 100vh;
+    }
+    .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+    .panel-card { background: var(--clr-dark); border: 1px solid var(--clr-line); border-radius: var(--radius-md); }
+    .input-dark { background: #1a1620; border: 1px solid var(--clr-line); color: #fff; }
+    .input-dark:focus { background: #201a28; color: #fff; border-color: var(--clr-pink-bright); box-shadow: 0 0 0 0.2rem rgba(230,0,126,.2); }
+    .btn-pink { background: var(--clr-pink); color: #fff; border: none; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.6rem 1.1rem; border-radius: var(--radius-sm); }
+    .btn-pink:hover { background: var(--clr-pink-bright); color: #fff; }
+    .kpi-value { font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1; color: var(--clr-pink-soft); }
+    .status-select { background: #1a1620; color: #fff; border: 1px solid var(--clr-line); font-weight: 700; font-size: 0.82rem; }
+    .status-pendente { border-left: 4px solid #f59e0b; }
+    .status-pago { border-left: 4px solid #22c55e; }
+    .status-retirado { border-left: 4px solid var(--clr-pink-bright); }
+    .status-cancelado { border-left: 4px solid #ef4444; opacity: 0.72; }
+    .table-dark { --bs-table-bg: transparent; --bs-table-border-color: var(--clr-line); }
+  </style>
+</head>
+<body class="py-4">
+
+  <div class="container">
+
+    <!-- LOGIN -->
+    <section id="loginView" class="mx-auto" style="max-width: 420px; margin-top: 8vh;">
+      <div class="panel-card p-4">
+        <p class="small text-uppercase fw-bold mb-1" style="color: var(--clr-pink-bright);">Área restrita</p>
+        <h1 class="font-display mb-3">Painel Poderosas</h1>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label small text-muted">E-mail</label>
+            <input type="email" id="loginEmail" class="form-control input-dark" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label small text-muted">Senha</label>
+            <input type="password" id="loginPassword" class="form-control input-dark" required>
+          </div>
+          <p id="loginError" class="small text-danger d-none mb-3"></p>
+          <button type="submit" class="btn-pink w-100">Entrar</button>
+        </form>
+        <div class="mt-3 text-center">
+          <a href="index.html" class="small text-decoration-none" style="color: var(--clr-muted);">← Voltar para o site</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="d-none">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--clr-line) !important;">
+        <div>
+          <p class="small text-uppercase fw-bold mb-0" style="color: var(--clr-pink-bright);">Controle de pedidos &amp; inscrições</p>
+          <h1 class="font-display mb-0">Painel Poderosas do Asfalto</h1>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="btnRefresh" class="btn btn-outline-light btn-sm">Atualizar</button>
+          <button type="button" id="btnExportCsv" class="btn btn-outline-light btn-sm">Exportar CSV</button>
+          <button type="button" id="btnLogout" class="btn btn-outline-danger btn-sm">Sair</button>
+        </div>
+      </div>
+
+      <!-- RESUMO -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="panel-card p-3">
+            <span class="small text-uppercase" style="color: var(--clr-muted);">Pedidos</span>
+            <div id="kpiTotal" class="kpi-value mt-1">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="panel-card p-3">
+            <span class="small text-uppercase" style="color: var(--clr-muted);">Pendentes</span>
+            <div id="kpiPendentes" class="kpi-value mt-1" style="color: #fbbf24;">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="panel-card p-3">
+            <span class="small text-uppercase" style="color: var(--clr-muted);">Pagos / Retirados</span>
+            <div id="kpiPagos" class="kpi-value mt-1" style="color: #4ade80;">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="panel-card p-3">
+            <span class="small text-uppercase" style="color: var(--clr-muted);">Confirmado (R$)</span>
+            <div id="kpiValor" class="kpi-value mt-1">R$ 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="panel-card p-3 mb-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input type="search" id="searchInput" class="form-control input-dark form-control-sm" placeholder="Buscar por código, nome ou WhatsApp...">
+          </div>
+          <div class="col-md-7 d-flex flex-wrap gap-1 justify-content-md-end" id="statusFilters">
+            <button type="button" class="btn btn-sm btn-light" data-status="todos">Todos</button>
+            <button type="button" class="btn btn-sm btn-outline-warning" data-status="pendente">Pendente</button>
+            <button type="button" class="btn btn-sm btn-outline-success" data-status="pago">Pago</button>
+            <button type="button" class="btn btn-sm btn-outline-light" data-status="retirado">Retirado</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-status="cancelado">Cancelado</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABELA -->
+      <div class="panel-card overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle mb-0">
+            <thead>
+              <tr class="small text-uppercase" style="color: var(--clr-pink-soft);">
+                <th>Código / Data</th>
+                <th>Cliente</th>
+                <th>Itens &amp; Tamanhos</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th class="text-end">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr><td colspan="6" class="text-center py-4 text-muted">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/data/config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.PODEROSAS_DATA?.config?.supabase || {};
+      const sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+      let allOrders = [];
+      let statusFilter = 'todos';
+
+      const formatBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const formatDate = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+      const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+      // Mitiga CSV injection (célula começando com = + - @)
+      const csvCell = (val) => {
+        const s = String(val ?? '');
+        const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+        return `"${safe.replace(/"/g, '""')}"`;
+      };
+
+      const buildConfirmWa = (order) => {
+        const digits = String(order.whatsapp || '').replace(/\D/g, '');
+        const phone = digits.startsWith('55') ? digits : `55${digits}`;
+        const resumo = (order.itens || []).map((i) => `${i.qty}x ${i.nome} (${i.size})`).join(', ');
+        const msg = `Oi, ${order.nome}! Pagamento confirmado! Seu pedido *${order.codigo}* (${resumo} — ${formatBRL(order.valor_total)}) está garantido com as Poderosas do Asfalto.`;
+        return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      };
+
+      const renderKpis = () => {
+        const pendentes = allOrders.filter((o) => o.status === 'pendente').length;
+        const pagos = allOrders.filter((o) => o.status === 'pago' || o.status === 'retirado');
+        const soma = pagos.reduce((acc, o) => acc + Number(o.valor_total || 0), 0);
+
+        document.getElementById('kpiTotal').textContent = allOrders.length;
+        document.getElementById('kpiPendentes').textContent = pendentes;
+        document.getElementById('kpiPagos').textContent = pagos.length;
+        document.getElementById('kpiValor').textContent = formatBRL(soma);
+      };
+
+      const renderTable = () => {
+        const term = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        const tbody = document.getElementById('ordersTableBody');
+
+        const filtered = allOrders.filter((o) => {
+          const matchStatus = statusFilter === 'todos' || o.status === statusFilter;
+          const matchTerm =
+            !term ||
+            o.codigo.toLowerCase().includes(term) ||
+            o.nome.toLowerCase().includes(term) ||
+            String(o.whatsapp).includes(term);
+          return matchStatus && matchTerm;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Nenhum pedido encontrado.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((o) => {
+          const itensHtml = (o.itens || [])
+            .map((i) => `<div><strong>${escapeHTML(i.qty)}x</strong> ${escapeHTML(i.nome)} <span class="badge bg-secondary">${escapeHTML(i.size)}</span></div>`)
+            .join('');
+          const obsHtml = o.observacao
+            ? `<div class="small mt-1" style="color: var(--clr-muted);">Obs.: ${escapeHTML(o.observacao)}</div>`
+            : '';
+
+          return `
+            <tr class="status-${escapeHTML(o.status)}">
+              <td>
+                <div class="fw-bold">${escapeHTML(o.codigo)}</div>
+                <div class="small" style="color: var(--clr-muted);">${escapeHTML(formatDate(o.created_at))}</div>
+              </td>
+              <td>
+                <div class="fw-semibold">${escapeHTML(o.nome)}</div>
+                <div class="small" style="color: var(--clr-muted);">${escapeHTML(o.whatsapp)}</div>
+              </td>
+              <td class="small">${itensHtml}${obsHtml}</td>
+              <td class="fw-bold text-nowrap">${formatBRL(o.valor_total)}</td>
+              <td>
+                <select class="form-select form-select-sm status-select" data-order-id="${escapeHTML(o.id)}">
+                  ${['pendente','pago','retirado','cancelado'].map((st) =>
+                    `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st.toUpperCase()}</option>`
+                  ).join('')}
+                </select>
+              </td>
+              <td class="text-end text-nowrap">
+                <a href="${escapeHTML(buildConfirmWa(o))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success me-1">WhatsApp</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-delete-id="${escapeHTML(o.id)}" data-delete-code="${escapeHTML(o.codigo)}">Excluir</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      };
+
+      const loadOrders = async () => {
+        const { data, error } = await sb
+          .from('pedidos')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          alert('Erro ao carregar pedidos: ' + error.message);
+          return;
+        }
+        allOrders = data || [];
+        renderKpis();
+        renderTable();
+      };
+
+      const showDashboard = async (user) => {
+        const { data: adminRow } = await sb
+          .from('admins')
+          .select('user_id')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (!adminRow) {
+          await sb.auth.signOut();
+          const err = document.getElementById('loginError');
+          err.textContent = 'Esta conta não tem permissão de administrador.';
+          err.classList.remove('d-none');
+          return;
+        }
+
+        document.getElementById('loginView').classList.add('d-none');
+        document.getElementById('dashboardView').classList.remove('d-none');
+        await loadOrders();
+      };
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('loginError');
+        err.classList.add('d-none');
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error || !data.user) {
+          err.textContent = 'E-mail ou senha inválidos.';
+          err.classList.remove('d-none');
+          return;
+        }
+        await showDashboard(data.user);
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', async () => {
+        await sb.auth.signOut();
+        location.reload();
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', loadOrders);
+      document.getElementById('searchInput').addEventListener('input', renderTable);
+
+      document.getElementById('statusFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        statusFilter = btn.dataset.status;
+        document.querySelectorAll('#statusFilters [data-status]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable();
+      });
+
+      document.getElementById('ordersTableBody').addEventListener('change', async (e) => {
+        const select = e.target.closest('.status-select');
+        if (!select) return;
+        const id = select.dataset.orderId;
+        const status = select.value;
+
+        const { error } = await sb.from('pedidos').update({ status }).eq('id', id);
+        if (error) {
+          alert('Erro ao atualizar status.');
+          await loadOrders();
+          return;
+        }
+        const target = allOrders.find((o) => o.id === id);
+        if (target) target.status = status;
+        renderKpis();
+        renderTable();
+      });
+
+      document.getElementById('ordersTableBody').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-delete-id]');
+        if (!btn) return;
+        if (!confirm(`Excluir o pedido ${btn.dataset.deleteCode}? Essa ação não pode ser desfeita.`)) return;
+
+        const { error } = await sb.from('pedidos').delete().eq('id', btn.dataset.deleteId);
+        if (error) return alert('Erro ao excluir.');
+        allOrders = allOrders.filter((o) => o.id !== btn.dataset.deleteId);
+        renderKpis();
+        renderTable();
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const header = ['Codigo', 'Data', 'Nome', 'WhatsApp', 'Itens', 'Valor_Total', 'Status', 'Observacao'];
+        const rows = allOrders.map((o) => [
+          o.codigo,
+          formatDate(o.created_at),
+          o.nome,
+          o.whatsapp,
+          (o.itens || []).map((i) => `${i.qty}x ${i.nome} (${i.size})`).join(' | '),
+          Number(o.valor_total).toFixed(2).replace('.', ','),
+          o.status,
+          o.observacao || ''
+        ].map(csvCell).join(';'));
+
+        const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pedidos-poderosas-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      // Mantém sessão se já estiver logado
+      sb.auth.getSession().then(({ data }) => {
+        if (data?.session?.user) showDashboard(data.session.user);
+      });
+    })();
+  </script>
+</body>
+</html>

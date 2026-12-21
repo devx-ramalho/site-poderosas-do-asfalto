@@ -12,12 +12,15 @@ window.PODEROSAS_DATA.produtos = [
     disponivel: true,
     labelFallback: 'Foto: Camiseta Oficial'
   },
-  {
+    {
     id: 'kit-carnaval-2027',
     nome: 'Kit Carnaval 2027',
     categoria: 'kit',
-    preco: 100.00,
-    descricao: 'Camiseta exclusiva da edição + itens do kit oficial (confirmar composição do lote).',
+    precoOriginal: 100.00,
+    preco: 89.90,
+    emPromocao: true,
+    selo: 'PROMO PIX · R$ 10,10 OFF',
+    descricao: 'Regata exclusiva + medalha + sacochila personalizada. Preço promocional exclusivo pagando no Pix direto no site.',
     tamanhos: ['PP', 'P', 'M', 'G', 'GG', 'XG', 'EXG'],
     imagem: 'assets/img/produto-kit-carnaval.webp',
     disponivel: true,

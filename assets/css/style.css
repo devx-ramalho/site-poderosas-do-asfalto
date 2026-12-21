@@ -1136,3 +1136,97 @@ body.is-loaded .hero-anim {
     width: auto;
   }
 }
+
+/* ========== PROMOÇÃO PIX + MODAL QR CODE ========== */
+.promo-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(95deg, rgba(230, 0, 126, 0.24), rgba(41, 7, 26, 0.92));
+  border-left: 4px solid var(--clr-pink-bright);
+  border-radius: var(--radius-sm);
+}
+
+.promo-callout-tag {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--clr-pink-soft);
+}
+
+.promo-callout-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.promo-callout-title s {
+  color: var(--clr-muted);
+  font-weight: 700;
+}
+
+.promo-callout-save {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--clr-pink);
+  color: #fff;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.promo-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: var(--clr-pink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.product-card--promo {
+  border: 2px solid var(--clr-pink-bright);
+}
+
+.price-old {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--clr-muted);
+  text-decoration: line-through;
+  line-height: 1;
+}
+
+.pix-total-value {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--clr-pink-soft);
+}
+
+.pix-qr-box {
+  width: 234px;
+  height: 234px;
+  padding: 12px;
+  background: #fff;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

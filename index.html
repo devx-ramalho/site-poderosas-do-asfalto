@@ -137,12 +137,12 @@
         <span>SUPERAÇÃO</span><span class="ticker-sep">★</span>
         <span>AMIZADE</span><span class="ticker-sep">★</span>
         <span>PRAIA &amp; ASFALTO</span><span class="ticker-sep">★</span>
-        <span>SÃO VICENTE</span><span class="ticker-sep">★</span>
+        <span>KIT CARNAVAL R$ 89,90 NO PIX</span><span class="ticker-sep">★</span>
         <span>7K+ SEGUIDORAS</span><span class="ticker-sep">★</span>
         <span>SUPERAÇÃO</span><span class="ticker-sep">★</span>
         <span>AMIZADE</span><span class="ticker-sep">★</span>
         <span>PRAIA &amp; ASFALTO</span><span class="ticker-sep">★</span>
-        <span>SÃO VICENTE</span><span class="ticker-sep">★</span>
+        <span>KIT CARNAVAL R$ 89,90 NO PIX</span><span class="ticker-sep">★</span>
       </div>
     </div>
 
@@ -256,6 +256,15 @@
             </div>
           </div>
         </div>
+
+        <div class="promo-callout mb-4" data-reveal>
+            <div>
+                <span class="promo-callout-tag">Promoção exclusiva no site</span>
+                <p class="promo-callout-title mb-0">Kit Carnaval 2027 de <s>R$ 100,00</s> por <strong>R$ 89,90 no Pix</strong></p>
+            </div>
+            <span class="promo-callout-save">Economize R$ 10,10</spa>
+        </div>
+
 
         <!-- Renderizado dinamicamente via data/produtos.js -->
         <div id="productsGrid" class="row g-3 g-md-4"></div>
@@ -434,17 +443,22 @@
         </div>
 
         <div class="mb-2">
-          <label for="buyerName" class="form-label small text-muted-light mb-1">Seu nome</label>
-          <input type="text" id="buyerName" class="form-control input-dark" placeholder="Ex.: Ana Paula">
+            <label for="buyerName" class="form-label small text-muted-light mb-1">Seu nome *</label>
+            <input type="text" id="buyerName" class="form-control input-dark" placeholder="Ex.: Ana Paula" required>
+        </div>
+        <div class="mb-2">
+            <label for="buyerWhatsapp" class="form-label small text-muted-light mb-1">Seu WhatsApp *</label>
+            <input type="tel" id="buyerWhatsapp" class="form-control input-dark" placeholder="(13) 99999-9999" required>
         </div>
         <div class="mb-3">
-          <label for="buyerNotes" class="form-label small text-muted-light mb-1">Observação (opcional)</label>
-          <input type="text" id="buyerNotes" class="form-control input-dark" placeholder="Ex.: retirar no próximo treino / dúvida de cor">
+            <label for="buyerNotes" class="form-label small text-muted-light mb-1">Observação (opcional)</label>
+            <input type="text" id="buyerNotes" class="form-control input-dark" placeholder="Ex.: modelo babylook / retirada no evento">
         </div>
 
         <button type="button" id="btnFinishOrder" class="btn-pink w-100 mb-2">
-          Finalizar pedido no WhatsApp
+            Gerar Pix e registrar pedido
         </button>
+
         <button type="button" id="btnClearCart" class="btn-ghost w-100">
           Limpar sacola
         </button>
@@ -583,6 +597,44 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: PAGAMENTO PIX ==================== -->
+ <div class="modal fade" id="pixCheckoutModal" tabindex="-1" data-bs-backdrop="static" data-bs-theme="dark" aria-labelledby="pixCheckoutLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered">
+     <div class="modal-content modal-dark">
+       <div class="modal-header border-bottom-subtle">
+         <div>
+           <p class="small text-pink fw-bold text-uppercase mb-0">Pedido registrado</p>
+           <h5 class="modal-title font-display" id="pixCheckoutLabel">PAGAMENTO VIA PIX · <span id="pixOrderCode">PDA-0000</span></h5>
+         </div>
+         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+       </div>
+       <div class="modal-body text-center">
+         <p class="small text-muted-light mb-2">Valor exato da sua sacola:</p>
+         <p id="pixOrderTotal" class="pix-total-value mb-3">R$ 0,00</p>
+
+         <div class="pix-qr-box mx-auto mb-3">
+           <div id="pixQrContainer"></div>
+         </div>
+
+         <div class="text-start mb-3">
+           <label for="pixCopyInput" class="form-label small text-muted-light fw-bold text-uppercase mb-1">Pix Copia e  Cola</label>
+           <div class="input-group">
+             <input type="text" id="pixCopyInput" class="form-control input-dark small" readonly>
+             <button type="button" id="btnCopyPix" class="btn-outline-white btn-sm">Copiar</button>
+           </div>
+         </div>
+
+         <a id="btnSendReceiptWa" href="#" target="_blank" rel="noopener noreferrer" class="btn-pink w-100 mb-2">
+          Enviar comprovante no WhatsApp
+         </a>
+         <p class="small text-muted-light mb-0">
+          Guarde o código <strong id="pixOrderCodeHint">PDA-0000</strong>. Após pagar, envie o comprovante para a coordenação confirmar sua inscrição/pedido.
+         </p>
+       </div>
+     </div>
+   </div>
+  </div>
+
 
   <!-- Toast leve -->
   <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
@@ -597,6 +649,7 @@
   <script src="assets/js/data/parceiros.js"></script>
 
   <!-- Lógica -->
+  <script src="assets/js/pix.js"></script>
   <script src="assets/js/cart.js"></script>
   <script src="assets/js/main.js"></script>
 
@@ -606,6 +659,10 @@
       (window.vaq = window.vaq || []).push(arguments); 
     };
   </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

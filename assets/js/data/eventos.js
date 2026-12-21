@@ -6,10 +6,13 @@ window.PODEROSAS_DATA.eventos = [
     titulo: 'Carnaval das Poderosas 2027',
     data: '28 FEV 2027 · 7H',
     local: 'Praia do Itararé — São Vicente/SP',
-    descricao: 'Edição especial com energia lá em cima. Confirmar itens exatos do kit e abertura do lote com a coordenação.',
-    valorTexto: 'Kit completo · R$ 100',
-    ctaTexto: 'Garantir inscrição',
-    ctaUrl: 'https://runff.com.br/evento/468',
+    descricao: 'Edição especial Pace Fofoca 5 KM com regata exclusiva, medalha e sacochila personalizada. Desconto exclusivo fechando no Pix direto pelo site.',
+    seloPromo: 'PROMOÇÃO PIX · -R$ 10,10',
+    valorAntigo: 'R$ 100,00',
+    valorTexto: 'R$ 89,90 no Pix',
+    ctaTexto: 'Garantir por R$ 89,90',
+    ctaUrl: '#loja',
+    isInternal: true,
     imagem: 'assets/img/evento-carnaval.webp',
     labelFallback: 'Banner: Carnaval 2027'
   },
@@ -22,6 +25,7 @@ window.PODEROSAS_DATA.eventos = [
     valorTexto: 'Aberto ao grupo',
     ctaTexto: 'Ver avisos no Instagram',
     ctaUrl: 'https://www.instagram.com/poderosas_doasfalto/',
+    isInternal: false,
     imagem: 'assets/img/evento-encontro.webp',
     labelFallback: 'Foto: Encontro do grupo'
   }
