@@ -13,28 +13,274 @@
   <link rel="stylesheet" href="assets/css/variables.css">
 
   <style>
+    :root {
+      --adm-label: #c9c0d4;
+      --adm-placeholder: #9e93ac;
+      --adm-surface: #15111a;
+      --adm-input: #1d1824;
+      --adm-border: rgba(255, 255, 255, 0.12);
+    }
+
     body {
       font-family: var(--font-body);
       background: var(--clr-black);
       color: var(--clr-white);
       min-height: 100vh;
+      overflow-x: clip;
     }
-    .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
-    .panel-card { background: var(--clr-dark); border: 1px solid var(--clr-line); border-radius: var(--radius-md); }
-    .input-dark { background: #1a1620; border: 1px solid var(--clr-line); color: #fff; }
-    .input-dark:focus { background: #201a28; color: #fff; border-color: var(--clr-pink-bright); box-shadow: 0 0 0 0.2rem rgba(230,0,126,.2); }
-    .btn-pink { background: var(--clr-pink); color: #fff; border: none; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.6rem 1.1rem; border-radius: var(--radius-sm); }
-    .btn-pink:hover { background: var(--clr-pink-bright); color: #fff; }
-    .kpi-value { font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1; color: var(--clr-pink-soft); }
-    .status-select { background: #1a1620; color: #fff; border: 1px solid var(--clr-line); font-weight: 700; font-size: 0.82rem; }
+
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .panel-card {
+      background: var(--adm-surface);
+      border: 1px solid var(--adm-border);
+      border-radius: var(--radius-md);
+    }
+
+    .adm-label {
+      color: var(--adm-label);
+    }
+
+    .input-dark {
+      background: var(--adm-input);
+      border: 1px solid var(--adm-border);
+      color: #fff;
+    }
+
+    .input-dark::placeholder {
+      color: var(--adm-placeholder);
+      opacity: 1;
+    }
+
+    .input-dark:focus {
+      background: #241d2d;
+      color: #fff;
+      border-color: var(--clr-pink-bright);
+      box-shadow: 0 0 0 0.2rem rgba(230, 0, 126, 0.2);
+    }
+
+    .btn-pink {
+      background: var(--clr-pink);
+      color: #fff;
+      border: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-pink:hover,
+    .btn-pink:focus {
+      background: var(--clr-pink-bright);
+      color: #fff;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--clr-pink-soft);
+      word-break: break-word;
+    }
+
+    /* Filtros de status */
+    .filter-scroll {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--adm-border);
+      background: var(--adm-input);
+      color: #e4dde9;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .filter-chip.is-active {
+      background: #fff;
+      border-color: #fff;
+      color: #0c0a0e;
+    }
+
+    .filter-chip[data-status="pendente"].is-active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0c0a0e;
+    }
+
+    .filter-chip[data-status="pago"].is-active {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #06210f;
+    }
+
+    .filter-chip[data-status="retirado"].is-active {
+      background: var(--clr-pink-bright);
+      border-color: var(--clr-pink-bright);
+      color: #fff;
+    }
+
+    .filter-chip[data-status="cancelado"].is-active {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    /* Bordas e badges por status */
     .status-pendente { border-left: 4px solid #f59e0b; }
     .status-pago { border-left: 4px solid #22c55e; }
     .status-retirado { border-left: 4px solid var(--clr-pink-bright); }
-    .status-cancelado { border-left: 4px solid #ef4444; opacity: 0.72; }
-    .table-dark { --bs-table-bg: transparent; --bs-table-border-color: var(--clr-line); }
+    .status-cancelado { border-left: 4px solid #ef4444; opacity: 0.78; }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      line-height: 1.1;
+    }
+
+    .badge-pendente { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge-pago { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-retirado { background: rgba(230, 0, 126, 0.22); color: #ff6cb8; border: 1px solid rgba(230, 0, 126, 0.55); }
+    .badge-cancelado { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .status-select {
+      background-color: var(--adm-input);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 700;
+      font-size: 0.86rem;
+      min-width: 136px;
+      color-scheme: dark;
+    }
+
+    .status-select:focus {
+      background-color: #241d2d;
+      color: #fff;
+      border-color: var(--clr-pink-bright);
+      box-shadow: 0 0 0 0.2rem rgba(230, 0, 126, 0.2);
+    }
+
+    /* Card mobile */
+    .order-card {
+      background: var(--adm-surface);
+      border: 1px solid var(--adm-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .order-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .receipt-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+    }
+
+    .receipt-box--ok {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .table-dark {
+      --bs-table-bg: transparent;
+      --bs-table-border-color: var(--adm-border);
+    }
+
+    .btn-attach {
+      background: rgba(230, 0, 126, 0.16);
+      border: 1px solid rgba(230, 0, 126, 0.55);
+      color: #ff7cc2;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .btn-attach:hover {
+      background: var(--clr-pink);
+      border-color: var(--clr-pink);
+      color: #fff;
+    }
+
+    .modal-dark {
+      background: var(--adm-surface);
+      color: var(--clr-white);
+      border: 1px solid var(--adm-border);
+    }
+
+    .adm-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 1090;
+      max-width: min(92vw, 420px);
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #1f1927;
+      color: #fff;
+      border: 1px solid var(--clr-pink-bright);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .adm-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .adm-toast.is-ok { border-color: #22c55e; color: #86efac; }
+    .adm-toast.is-err { border-color: #ef4444; color: #fca5a5; }
   </style>
 </head>
-<body class="py-4">
+<body class="py-3 py-md-4">
+
+  <!-- Input único oculto para upload de comprovante -->
+  <input
+    type="file"
+    id="receiptFileInput"
+    class="d-none"
+    accept="image/jpeg,image/png,image/webp,application/pdf"
+  >
 
   <div class="container">
 
@@ -45,25 +291,25 @@
         <h1 class="font-display mb-3">Painel Poderosas</h1>
         <form id="loginForm">
           <div class="mb-3">
-            <label for="loginEmail" class="form-label small text-muted">E-mail</label>
-            <input type="email" id="loginEmail" class="form-control input-dark" required>
+            <label for="loginEmail" class="form-label small adm-label">E-mail</label>
+            <input type="email" id="loginEmail" class="form-control input-dark" placeholder="seu@email.com" required>
           </div>
           <div class="mb-3">
-            <label for="loginPassword" class="form-label small text-muted">Senha</label>
-            <input type="password" id="loginPassword" class="form-control input-dark" required>
+            <label for="loginPassword" class="form-label small adm-label">Senha</label>
+            <input type="password" id="loginPassword" class="form-control input-dark" placeholder="••••••••" required>
           </div>
           <p id="loginError" class="small text-danger d-none mb-3"></p>
           <button type="submit" class="btn-pink w-100">Entrar</button>
         </form>
         <div class="mt-3 text-center">
-          <a href="index.html" class="small text-decoration-none" style="color: var(--clr-muted);">← Voltar para o site</a>
+          <a href="index.html" class="small text-decoration-none adm-label">← Voltar para o site</a>
         </div>
       </div>
     </section>
 
     <!-- DASHBOARD -->
-    <section id="dashboardView" class="d-none">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--clr-line) !important;">
+    <section id="dashboardView" class="d-none pb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3 pb-3 border-bottom" style="border-color: var(--adm-border) !important;">
         <div>
           <p class="small text-uppercase fw-bold mb-0" style="color: var(--clr-pink-bright);">Controle de pedidos &amp; inscrições</p>
           <h1 class="font-display mb-0">Painel Poderosas do Asfalto</h1>
@@ -76,166 +322,382 @@
       </div>
 
       <!-- RESUMO -->
-      <div class="row g-3 mb-4">
+      <div class="row g-2 g-md-3 mb-3">
         <div class="col-6 col-md-3">
-          <div class="panel-card p-3">
-            <span class="small text-uppercase" style="color: var(--clr-muted);">Pedidos</span>
+          <div class="panel-card p-3 h-100">
+            <span class="small text-uppercase adm-label d-block">Pedidos</span>
             <div id="kpiTotal" class="kpi-value mt-1">0</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="panel-card p-3">
-            <span class="small text-uppercase" style="color: var(--clr-muted);">Pendentes</span>
+          <div class="panel-card p-3 h-100">
+            <span class="small text-uppercase adm-label d-block">Pendentes</span>
             <div id="kpiPendentes" class="kpi-value mt-1" style="color: #fbbf24;">0</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="panel-card p-3">
-            <span class="small text-uppercase" style="color: var(--clr-muted);">Pagos / Retirados</span>
+          <div class="panel-card p-3 h-100">
+            <span class="small text-uppercase adm-label d-block">Pagos / Retirados</span>
             <div id="kpiPagos" class="kpi-value mt-1" style="color: #4ade80;">0</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="panel-card p-3">
-            <span class="small text-uppercase" style="color: var(--clr-muted);">Confirmado (R$)</span>
-            <div id="kpiValor" class="kpi-value mt-1">R$ 0</div>
+          <div class="panel-card p-3 h-100">
+            <span class="small text-uppercase adm-label d-block">Confirmado (R$)</span>
+            <div id="kpiValor" class="kpi-value mt-1">R$ 0,00</div>
           </div>
         </div>
       </div>
 
-      <!-- FILTROS -->
+      <!-- BUSCA E FILTROS -->
       <div class="panel-card p-3 mb-3">
-        <div class="row g-2 align-items-center">
-          <div class="col-md-5">
-            <input type="search" id="searchInput" class="form-control input-dark form-control-sm" placeholder="Buscar por código, nome ou WhatsApp...">
-          </div>
-          <div class="col-md-7 d-flex flex-wrap gap-1 justify-content-md-end" id="statusFilters">
-            <button type="button" class="btn btn-sm btn-light" data-status="todos">Todos</button>
-            <button type="button" class="btn btn-sm btn-outline-warning" data-status="pendente">Pendente</button>
-            <button type="button" class="btn btn-sm btn-outline-success" data-status="pago">Pago</button>
-            <button type="button" class="btn btn-sm btn-outline-light" data-status="retirado">Retirado</button>
-            <button type="button" class="btn btn-sm btn-outline-danger" data-status="cancelado">Cancelado</button>
-          </div>
+        <div class="mb-2">
+          <input
+            type="search"
+            id="searchInput"
+            class="form-control input-dark"
+            placeholder="Buscar por código, nome ou WhatsApp..."
+          >
+        </div>
+        <div class="filter-scroll" id="statusFilters">
+          <button type="button" class="filter-chip is-active" data-status="todos">Todos <span data-count="todos">(0)</span></button>
+          <button type="button" class="filter-chip" data-status="pendente">Pendente <span data-count="pendente">(0)</span></button>
+          <button type="button" class="filter-chip" data-status="pago">Pago <span data-count="pago">(0)</span></button>
+          <button type="button" class="filter-chip" data-status="retirado">Retirado <span data-count="retirado">(0)</span></button>
+          <button type="button" class="filter-chip" data-status="cancelado">Cancelado <span data-count="cancelado">(0)</span></button>
         </div>
       </div>
 
-      <!-- TABELA -->
-      <div class="panel-card overflow-hidden">
-        <div class="table-responsive">
-          <table class="table table-dark table-hover align-middle mb-0">
-            <thead>
-              <tr class="small text-uppercase" style="color: var(--clr-pink-soft);">
-                <th>Código / Data</th>
-                <th>Cliente</th>
-                <th>Itens &amp; Tamanhos</th>
-                <th>Valor</th>
-                <th>Status</th>
-                <th class="text-end">Ações</th>
-              </tr>
-            </thead>
-            <tbody id="ordersTableBody">
-              <tr><td colspan="6" class="text-center py-4 text-muted">Carregando...</td></tr>
-            </tbody>
-          </table>
+      <!-- CONTAINER UNIFICADO (CARDS NO MOBILE + TABELA NO DESKTOP) -->
+      <div id="ordersContainer">
+        <!-- Mobile: Cards -->
+        <div id="ordersCardsMobile" class="d-md-none d-flex flex-column gap-3">
+          <div class="panel-card p-4 text-center adm-label">Carregando pedidos...</div>
+        </div>
+
+        <!-- Desktop: Tabela -->
+        <div class="panel-card overflow-hidden d-none d-md-block">
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr class="small text-uppercase" style="color: var(--clr-pink-soft);">
+                  <th>Código / Data</th>
+                  <th>Cliente</th>
+                  <th>Itens &amp; Tamanhos</th>
+                  <th>Valor</th>
+                  <th style="min-width: 170px;">Comprovante</th>
+                  <th style="min-width: 150px;">Status</th>
+                  <th class="text-end">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr><td colspan="7" class="text-center py-4 adm-label">Carregando pedidos...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
   </div>
 
+  <!-- MODAL DE VISUALIZAÇÃO DO COMPROVANTE -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" data-bs-theme="dark" aria-labelledby="receiptModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-dark">
+        <div class="modal-header border-bottom" style="border-color: var(--adm-border) !important;">
+          <div>
+            <p class="small text-uppercase fw-bold mb-0" style="color: var(--clr-pink-bright);">Comprovante privado</p>
+            <h5 class="modal-title font-display mb-0" id="receiptModalLabel">Pedido PDA-0000</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body text-center">
+          <div id="receiptPreviewArea" class="py-3"></div>
+          <p class="small adm-label mt-3 mb-0">
+            Link seguro temporário (expira em 5 minutos).
+          </p>
+        </div>
+        <div class="modal-footer border-top justify-content-between" style="border-color: var(--adm-border) !important;">
+          <button type="button" id="btnReplaceFromModal" class="btn btn-outline-light btn-sm">Trocar comprovante</button>
+          <a id="btnOpenReceiptNewTab" href="#" target="_blank" rel="noopener noreferrer" class="btn-pink btn-sm text-decoration-none">Abrir / Baixar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/data/config.js"></script>
   <script>
     (function () {
+      const BUCKET = 'comprovantes';
+      const MAX_FILE_BYTES = 5 * 1024 * 1024;
+      const MIME_TO_EXT = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp',
+        'application/pdf': 'pdf'
+      };
+      const STATUS_LABELS = {
+        pendente: 'PENDENTE',
+        pago: 'PAGO',
+        retirado: 'RETIRADO',
+        cancelado: 'CANCELADO'
+      };
+
       const cfg = window.PODEROSAS_DATA?.config?.supabase || {};
       const sb = window.supabase.createClient(cfg.url, cfg.anonKey);
 
+      let currentUser = null;
       let allOrders = [];
       let statusFilter = 'todos';
+      let pendingUploadOrderId = null;
+      let viewingOrderId = null;
+      let toastTimer = null;
 
-      const formatBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-      const formatDate = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-      const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      const formatBRL = (v) =>
+        Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-      // Mitiga CSV injection (célula começando com = + - @)
+      const formatDate = (iso) =>
+        iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+
+      const formatPhone = (raw) => {
+        const d = String(raw || '').replace(/\D/g, '');
+        const local = d.startsWith('55') && d.length > 11 ? d.slice(2) : d;
+        if (local.length === 11) return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+        if (local.length === 10) return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+        return raw || '';
+      };
+
+      const escapeHTML = (s) =>
+        String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
       const csvCell = (val) => {
         const s = String(val ?? '');
         const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
         return `"${safe.replace(/"/g, '""')}"`;
       };
 
+      const showToast = (msg, type = 'info') => {
+        const el = document.getElementById('adminToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'adm-toast is-visible' + (type === 'ok' ? ' is-ok' : type === 'err' ? ' is-err' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 3200);
+      };
+
       const buildConfirmWa = (order) => {
         const digits = String(order.whatsapp || '').replace(/\D/g, '');
         const phone = digits.startsWith('55') ? digits : `55${digits}`;
         const resumo = (order.itens || []).map((i) => `${i.qty}x ${i.nome} (${i.size})`).join(', ');
-        const msg = `Oi, ${order.nome}! Pagamento confirmado! Seu pedido *${order.codigo}* (${resumo} — ${formatBRL(order.valor_total)}) está garantido com as Poderosas do Asfalto.`;
+        const msg =
+          order.status === 'pago' || order.status === 'retirado'
+            ? `Oi, ${order.nome}! Pagamento confirmado! Seu pedido *${order.codigo}* (${resumo} — ${formatBRL(order.valor_total)}) está garantido com as Poderosas do Asfalto.`
+            : `Oi, ${order.nome}! Tudo bem? Estou entrando em contato sobre seu pedido *${order.codigo}* (${resumo} — ${formatBRL(order.valor_total)}) nas Poderosas do Asfalto.`;
         return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
       };
 
-      const renderKpis = () => {
-        const pendentes = allOrders.filter((o) => o.status === 'pendente').length;
-        const pagos = allOrders.filter((o) => o.status === 'pago' || o.status === 'retirado');
-        const soma = pagos.reduce((acc, o) => acc + Number(o.valor_total || 0), 0);
+      const renderStatusOptions = (current) =>
+        ['pendente', 'pago', 'retirado', 'cancelado']
+          .map((st) => `<option value="${st}" ${current === st ? 'selected' : ''}>${STATUS_LABELS[st]}</option>`)
+          .join('');
 
-        document.getElementById('kpiTotal').textContent = allOrders.length;
-        document.getElementById('kpiPendentes').textContent = pendentes;
-        document.getElementById('kpiPagos').textContent = pagos.length;
-        document.getElementById('kpiValor').textContent = formatBRL(soma);
+      const renderKpisAndCounts = () => {
+        const counts = {
+          todos: allOrders.length,
+          pendente: 0,
+          pago: 0,
+          retirado: 0,
+          cancelado: 0
+        };
+        let confirmedSum = 0;
+
+        for (const o of allOrders) {
+          if (counts[o.status] !== undefined) counts[o.status] += 1;
+          if (o.status === 'pago' || o.status === 'retirado') {
+            confirmedSum += Number(o.valor_total || 0);
+          }
+        }
+
+        document.getElementById('kpiTotal').textContent = counts.todos;
+        document.getElementById('kpiPendentes').textContent = counts.pendente;
+        document.getElementById('kpiPagos').textContent = counts.pago + counts.retirado;
+        document.getElementById('kpiValor').textContent = formatBRL(confirmedSum);
+
+        Object.keys(counts).forEach((key) => {
+          const span = document.querySelector(`[data-count="${key}"]`);
+          if (span) span.textContent = `(${counts[key]})`;
+        });
       };
 
-      const renderTable = () => {
-        const term = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-        const tbody = document.getElementById('ordersTableBody');
+      const renderReceiptControls = (order, compact = false) => {
+        const id = escapeHTML(order.id);
+        if (order.comprovante_path) {
+          if (compact) {
+            return `
+              <div class="d-flex flex-column gap-1">
+                <button type="button" class="btn btn-sm btn-outline-success" data-view-receipt="${id}">Ver comprovante</button>
+                <button type="button" class="btn btn-sm btn-outline-light py-0" style="font-size:0.74rem;" data-upload-id="${id}">Trocar arquivo</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="receipt-box receipt-box--ok d-flex align-items-center justify-content-between gap-2">
+              <div class="small">
+                <strong style="color:#4ade80;">Comprovante anexado</strong>
+                ${order.comprovante_at ? `<div class="adm-label" style="font-size:0.72rem;">${escapeHTML(formatDate(order.comprovante_at))}</div>` : ''}
+              </div>
+              <div class="d-flex gap-1 flex-shrink-0">
+                <button type="button" class="btn btn-sm btn-success" data-view-receipt="${id}">Ver</button>
+                <button type="button" class="btn btn-sm btn-outline-light" data-upload-id="${id}">Trocar</button>
+              </div>
+            </div>
+          `;
+        }
 
-        const filtered = allOrders.filter((o) => {
+        if (compact) {
+          return `
+            <button type="button" class="btn btn-sm btn-attach w-100" data-upload-id="${id}">
+              Anexar &amp; Pago
+            </button>
+          `;
+        }
+        return `
+          <div class="receipt-box d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="small adm-label">Sem comprovante</span>
+            <button type="button" class="btn btn-sm btn-attach" data-upload-id="${id}">
+              Anexar comprovante (marcar Pago)
+            </button>
+          </div>
+        `;
+      };
+
+      const getFilteredOrders = () => {
+        const term = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        const termDigits = term.replace(/\D/g, '');
+
+        return allOrders.filter((o) => {
           const matchStatus = statusFilter === 'todos' || o.status === statusFilter;
           const matchTerm =
             !term ||
             o.codigo.toLowerCase().includes(term) ||
             o.nome.toLowerCase().includes(term) ||
-            String(o.whatsapp).includes(term);
+            (termDigits && String(o.whatsapp).replace(/\D/g, '').includes(termDigits));
           return matchStatus && matchTerm;
         });
+      };
+
+      const renderOrders = () => {
+        const filtered = getFilteredOrders();
+        const cardsBox = document.getElementById('ordersCardsMobile');
+        const tbody = document.getElementById('ordersTableBody');
 
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Nenhum pedido encontrado.</td></tr>';
+          cardsBox.innerHTML = '<div class="panel-card p-4 text-center adm-label">Nenhum pedido encontrado.</div>';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 adm-label">Nenhum pedido encontrado.</td></tr>';
           return;
         }
 
-        tbody.innerHTML = filtered.map((o) => {
-          const itensHtml = (o.itens || [])
-            .map((i) => `<div><strong>${escapeHTML(i.qty)}x</strong> ${escapeHTML(i.nome)} <span class="badge bg-secondary">${escapeHTML(i.size)}</span></div>`)
-            .join('');
-          const obsHtml = o.observacao
-            ? `<div class="small mt-1" style="color: var(--clr-muted);">Obs.: ${escapeHTML(o.observacao)}</div>`
-            : '';
+        // Mobile: Cards
+        cardsBox.innerHTML = filtered
+          .map((o) => {
+            const itensHtml = (o.itens || [])
+              .map(
+                (i) =>
+                  `<div class="small"><strong>${escapeHTML(i.qty)}x</strong> ${escapeHTML(i.nome)} <span class="badge bg-secondary ms-1">${escapeHTML(i.size)}</span></div>`
+              )
+              .join('');
+            const obsHtml = o.observacao
+              ? `<div class="small mt-1" style="color: var(--clr-pink-soft);">Obs.: ${escapeHTML(o.observacao)}</div>`
+              : '';
+            const statusLabel = STATUS_LABELS[o.status] || o.status.toUpperCase();
 
-          return `
-            <tr class="status-${escapeHTML(o.status)}">
-              <td>
-                <div class="fw-bold">${escapeHTML(o.codigo)}</div>
-                <div class="small" style="color: var(--clr-muted);">${escapeHTML(formatDate(o.created_at))}</div>
-              </td>
-              <td>
-                <div class="fw-semibold">${escapeHTML(o.nome)}</div>
-                <div class="small" style="color: var(--clr-muted);">${escapeHTML(o.whatsapp)}</div>
-              </td>
-              <td class="small">${itensHtml}${obsHtml}</td>
-              <td class="fw-bold text-nowrap">${formatBRL(o.valor_total)}</td>
-              <td>
-                <select class="form-select form-select-sm status-select" data-order-id="${escapeHTML(o.id)}">
-                  ${['pendente','pago','retirado','cancelado'].map((st) =>
-                    `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st.toUpperCase()}</option>`
-                  ).join('')}
-                </select>
-              </td>
-              <td class="text-end text-nowrap">
-                <a href="${escapeHTML(buildConfirmWa(o))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success me-1">WhatsApp</a>
-                <button type="button" class="btn btn-sm btn-outline-danger" data-delete-id="${escapeHTML(o.id)}" data-delete-code="${escapeHTML(o.codigo)}">Excluir</button>
-              </td>
-            </tr>
-          `;
-        }).join('');
+            return `
+              <article class="order-card status-${escapeHTML(o.status)}">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <div class="fw-bold">${escapeHTML(o.codigo)}</div>
+                    <div class="small adm-label">${escapeHTML(formatDate(o.created_at))}</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="order-price">${formatBRL(o.valor_total)}</div>
+                    <span class="status-badge badge-${escapeHTML(o.status)} mt-1">${escapeHTML(statusLabel)}</span>
+                  </div>
+                </div>
+
+                <div class="mb-2 pt-2 border-top" style="border-color: var(--adm-border) !important;">
+                  <div class="fw-semibold">${escapeHTML(o.nome)}</div>
+                  <div class="small adm-label">${escapeHTML(formatPhone(o.whatsapp))}</div>
+                </div>
+
+                <div class="mb-3">${itensHtml}${obsHtml}</div>
+
+                <div class="mb-3">${renderReceiptControls(o, false)}</div>
+
+                <div class="mb-2">
+                  <label class="form-label small adm-label mb-1">Status do pedido</label>
+                  <select class="form-select status-select w-100" data-order-id="${escapeHTML(o.id)}">
+                    ${renderStatusOptions(o.status)}
+                  </select>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                  <a href="${escapeHTML(buildConfirmWa(o))}" target="_blank" rel="noopener noreferrer" class="btn btn-success flex-grow-1 fw-bold">WhatsApp</a>
+                  <button type="button" class="btn btn-outline-danger" data-delete-id="${escapeHTML(o.id)}" data-delete-code="${escapeHTML(o.codigo)}">Excluir</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Desktop: Tabela
+        tbody.innerHTML = filtered
+          .map((o) => {
+            const itensHtml = (o.itens || [])
+              .map(
+                (i) =>
+                  `<div><strong>${escapeHTML(i.qty)}x</strong> ${escapeHTML(i.nome)} <span class="badge bg-secondary">${escapeHTML(i.size)}</span></div>`
+              )
+              .join('');
+            const obsHtml = o.observacao
+              ? `<div class="small mt-1" style="color: var(--clr-pink-soft);">Obs.: ${escapeHTML(o.observacao)}</div>`
+              : '';
+
+            return `
+              <tr class="status-${escapeHTML(o.status)}">
+                <td class="text-nowrap">
+                  <div class="fw-bold">${escapeHTML(o.codigo)}</div>
+                  <div class="small adm-label">${escapeHTML(formatDate(o.created_at))}</div>
+                </td>
+                <td>
+                  <div class="fw-semibold">${escapeHTML(o.nome)}</div>
+                  <div class="small adm-label text-nowrap">${escapeHTML(formatPhone(o.whatsapp))}</div>
+                </td>
+                <td class="small">${itensHtml}${obsHtml}</td>
+                <td class="fw-bold text-nowrap">${formatBRL(o.valor_total)}</td>
+                <td>${renderReceiptControls(o, true)}</td>
+                <td>
+                  <select class="form-select form-select-sm status-select" data-order-id="${escapeHTML(o.id)}">
+                    ${renderStatusOptions(o.status)}
+                  </select>
+                </td>
+                <td class="text-end text-nowrap">
+                  <a href="${escapeHTML(buildConfirmWa(o))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success me-1">WhatsApp</a>
+                  <button type="button" class="btn btn-sm btn-outline-danger" data-delete-id="${escapeHTML(o.id)}" data-delete-code="${escapeHTML(o.codigo)}">Excluir</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
       };
 
       const loadOrders = async () => {
@@ -245,12 +707,125 @@
           .order('created_at', { ascending: false });
 
         if (error) {
-          alert('Erro ao carregar pedidos: ' + error.message);
+          showToast('Erro ao carregar pedidos: ' + error.message, 'err');
           return;
         }
         allOrders = data || [];
-        renderKpis();
-        renderTable();
+        renderKpisAndCounts();
+        renderOrders();
+      };
+
+      const handleReceiptUpload = async (file) => {
+        const orderId = pendingUploadOrderId;
+        pendingUploadOrderId = null;
+        if (!orderId || !file) return;
+
+        const order = allOrders.find((o) => o.id === orderId);
+        if (!order) return;
+
+        const ext = MIME_TO_EXT[file.type];
+        if (!ext) {
+          showToast('Envie apenas JPG, PNG, WebP ou PDF.', 'err');
+          return;
+        }
+
+        if (file.size > MAX_FILE_BYTES) {
+          showToast('O arquivo precisa ter no máximo 5 MB.', 'err');
+          return;
+        }
+
+        const uniquePart =
+          window.crypto && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        const newPath = `${order.codigo}/${Date.now()}-${uniquePart}.${ext}`;
+        const oldPath = order.comprovante_path || null;
+        const nextStatus = order.status === 'retirado' ? 'retirado' : 'pago';
+        const nowIso = new Date().toISOString();
+
+        showToast('Enviando comprovante...');
+
+        const { error: uploadErr } = await sb.storage
+          .from(BUCKET)
+          .upload(newPath, file, { contentType: file.type, upsert: false });
+
+        if (uploadErr) {
+          showToast('Falha no upload: ' + uploadErr.message, 'err');
+          return;
+        }
+
+        const updatePayload = {
+          comprovante_path: newPath,
+          comprovante_at: nowIso,
+          status: nextStatus
+        };
+        if (nextStatus === 'pago' || !order.pago_em) {
+          updatePayload.pago_em = nowIso;
+          updatePayload.pago_por = currentUser?.id || null;
+        }
+
+        const { error: dbErr } = await sb
+          .from('pedidos')
+          .update(updatePayload)
+          .eq('id', orderId);
+
+        if (dbErr) {
+          // Evita deixar arquivo solto se o update falhar
+          await sb.storage.from(BUCKET).remove([newPath]);
+          showToast('Erro ao salvar no pedido: ' + dbErr.message, 'err');
+          return;
+        }
+
+        if (oldPath && oldPath !== newPath) {
+          await sb.storage.from(BUCKET).remove([oldPath]);
+        }
+
+        Object.assign(order, updatePayload);
+        renderKpisAndCounts();
+        renderOrders();
+        showToast(
+          nextStatus === 'pago'
+            ? `${order.codigo}: comprovante salvo e marcado como PAGO!`
+            : `${order.codigo}: comprovante atualizado!`,
+          'ok'
+        );
+      };
+
+      const openReceiptViewer = async (orderId) => {
+        const order = allOrders.find((o) => o.id === orderId);
+        if (!order?.comprovante_path) return;
+
+        viewingOrderId = orderId;
+        const { data, error } = await sb.storage
+          .from(BUCKET)
+          .createSignedUrl(order.comprovante_path, 300);
+
+        if (error || !data?.signedUrl) {
+          showToast('Não foi possível abrir o comprovante.', 'err');
+          return;
+        }
+
+        const url = data.signedUrl;
+        const isPdf = /\.pdf$/i.test(order.comprovante_path);
+        const preview = document.getElementById('receiptPreviewArea');
+
+        document.getElementById('receiptModalLabel').textContent = `${order.codigo} · ${order.nome}`;
+        document.getElementById('btnOpenReceiptNewTab').href = url;
+
+        if (isPdf) {
+          preview.innerHTML = `
+            <div class="p-4 rounded" style="background: var(--adm-input); border: 1px solid var(--adm-border);">
+              <p class="fw-bold mb-2">Arquivo em PDF</p>
+              <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="btn-pink text-decoration-none d-inline-block">
+                Abrir PDF
+              </a>
+            </div>
+          `;
+        } else {
+          preview.innerHTML = `<img src="${escapeHTML(url)}" alt="Comprovante do pedido ${escapeHTML(order.codigo)}" class="img-fluid rounded" style="max-height: 65vh;">`;
+        }
+
+        window.bootstrap.Modal.getOrCreateInstance(document.getElementById('receiptModal')).show();
       };
 
       const showDashboard = async (user) => {
@@ -268,11 +843,13 @@
           return;
         }
 
+        currentUser = user;
         document.getElementById('loginView').classList.add('d-none');
         document.getElementById('dashboardView').classList.remove('d-none');
         await loadOrders();
       };
 
+      // Eventos
       document.getElementById('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const err = document.getElementById('loginError');
@@ -291,72 +868,146 @@
 
       document.getElementById('btnLogout').addEventListener('click', async () => {
         await sb.auth.signOut();
+        currentUser = null;
         location.reload();
       });
 
-      document.getElementById('btnRefresh').addEventListener('click', loadOrders);
-      document.getElementById('searchInput').addEventListener('input', renderTable);
+      document.getElementById('btnRefresh').addEventListener('click', async () => {
+        await loadOrders();
+        showToast('Lista atualizada', 'ok');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderOrders);
 
       document.getElementById('statusFilters').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-status]');
         if (!btn) return;
         statusFilter = btn.dataset.status;
-        document.querySelectorAll('#statusFilters [data-status]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderTable();
+        document.querySelectorAll('#statusFilters .filter-chip').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        renderOrders();
       });
 
-      document.getElementById('ordersTableBody').addEventListener('change', async (e) => {
+      const fileInput = document.getElementById('receiptFileInput');
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleReceiptUpload(file);
+        e.target.value = '';
+      });
+
+      const triggerUpload = (orderId) => {
+        pendingUploadOrderId = orderId;
+        fileInput.value = '';
+        fileInput.click();
+      };
+
+      document.getElementById('btnReplaceFromModal').addEventListener('click', () => {
+        if (!viewingOrderId) return;
+        const modalEl = document.getElementById('receiptModal');
+        window.bootstrap.Modal.getInstance(modalEl)?.hide();
+        triggerUpload(viewingOrderId);
+      });
+
+      // Delegação unificada (funciona nos cards mobile e na tabela desktop)
+      const ordersContainer = document.getElementById('ordersContainer');
+
+      ordersContainer.addEventListener('change', async (e) => {
         const select = e.target.closest('.status-select');
         if (!select) return;
+
         const id = select.dataset.orderId;
         const status = select.value;
+        const order = allOrders.find((o) => o.id === id);
+        if (!order) return;
 
-        const { error } = await sb.from('pedidos').update({ status }).eq('id', id);
+        const payload = { status };
+        if (status === 'pago' && !order.pago_em) {
+          payload.pago_em = new Date().toISOString();
+          payload.pago_por = currentUser?.id || null;
+        } else if (status === 'pendente' || status === 'cancelado') {
+          payload.pago_em = null;
+          payload.pago_por = null;
+        }
+
+        const { error } = await sb.from('pedidos').update(payload).eq('id', id);
         if (error) {
-          alert('Erro ao atualizar status.');
+          showToast('Erro ao atualizar status.', 'err');
           await loadOrders();
           return;
         }
-        const target = allOrders.find((o) => o.id === id);
-        if (target) target.status = status;
-        renderKpis();
-        renderTable();
+        Object.assign(order, payload);
+        renderKpisAndCounts();
+        renderOrders();
+        showToast(`${order.codigo} marcado como ${STATUS_LABELS[status]}`, 'ok');
       });
 
-      document.getElementById('ordersTableBody').addEventListener('click', async (e) => {
-        const btn = e.target.closest('[data-delete-id]');
-        if (!btn) return;
-        if (!confirm(`Excluir o pedido ${btn.dataset.deleteCode}? Essa ação não pode ser desfeita.`)) return;
+      ordersContainer.addEventListener('click', async (e) => {
+        const uploadBtn = e.target.closest('[data-upload-id]');
+        if (uploadBtn) return triggerUpload(uploadBtn.dataset.uploadId);
 
-        const { error } = await sb.from('pedidos').delete().eq('id', btn.dataset.deleteId);
-        if (error) return alert('Erro ao excluir.');
-        allOrders = allOrders.filter((o) => o.id !== btn.dataset.deleteId);
-        renderKpis();
-        renderTable();
+        const viewBtn = e.target.closest('[data-view-receipt]');
+        if (viewBtn) return openReceiptViewer(viewBtn.dataset.viewReceipt);
+
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          const id = delBtn.dataset.deleteId;
+          const code = delBtn.dataset.deleteCode;
+          if (!confirm(`Excluir o pedido ${code}? Essa ação não pode ser desfeita.`)) return;
+
+          const target = allOrders.find((o) => o.id === id);
+          const { error } = await sb.from('pedidos').delete().eq('id', id);
+          if (error) return showToast('Erro ao excluir pedido.', 'err');
+
+          if (target?.comprovante_path) {
+            await sb.storage.from(BUCKET).remove([target.comprovante_path]);
+          }
+          allOrders = allOrders.filter((o) => o.id !== id);
+          renderKpisAndCounts();
+          renderOrders();
+          showToast(`Pedido ${code} excluído.`, 'ok');
+        }
       });
 
       document.getElementById('btnExportCsv').addEventListener('click', () => {
-        const header = ['Codigo', 'Data', 'Nome', 'WhatsApp', 'Itens', 'Valor_Total', 'Status', 'Observacao'];
-        const rows = allOrders.map((o) => [
-          o.codigo,
-          formatDate(o.created_at),
-          o.nome,
-          o.whatsapp,
-          (o.itens || []).map((i) => `${i.qty}x ${i.nome} (${i.size})`).join(' | '),
-          Number(o.valor_total).toFixed(2).replace('.', ','),
-          o.status,
-          o.observacao || ''
-        ].map(csvCell).join(';'));
+        const header = [
+          'Codigo',
+          'Data',
+          'Nome',
+          'WhatsApp',
+          'Itens',
+          'Valor_Total',
+          'Status',
+          'Tem_Comprovante',
+          'Pago_Em',
+          'Observacao'
+        ];
+        const rows = allOrders.map((o) =>
+          [
+            o.codigo,
+            formatDate(o.created_at),
+            o.nome,
+            formatPhone(o.whatsapp),
+            (o.itens || []).map((i) => `${i.qty}x ${i.nome} (${i.size})`).join(' | '),
+            Number(o.valor_total).toFixed(2).replace('.', ','),
+            o.status,
+            o.comprovante_path ? 'Sim' : 'Não',
+            formatDate(o.pago_em),
+            o.observacao || ''
+          ]
+            .map(csvCell)
+            .join(';')
+        );
 
-        const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob(['\uFEFF' + [header.join(';'), ...rows].join('\n')], {
+          type: 'text/csv;charset=utf-8;'
+        });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = `pedidos-poderosas-${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
       });
 
-      // Mantém sessão se já estiver logado
       sb.auth.getSession().then(({ data }) => {
         if (data?.session?.user) showDashboard(data.session.user);
       });
